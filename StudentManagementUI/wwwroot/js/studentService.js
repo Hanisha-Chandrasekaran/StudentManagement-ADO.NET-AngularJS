@@ -1,43 +1,22 @@
 ﻿
-app.service("StudentService", function ($http, $window) {
+app.service("StudentService", function ($http) {
 
     var apiUrl = "https://localhost:7214/api/students";
 
-    // Get JWT authorization headers
-    function getHeaders() {
-        return {
-            headers: {
-                Authorization: "Bearer " +
-                    $window.sessionStorage.getItem("token")
-            }
-        };
-    }
-
-    // Get all students
     this.getAll = function () {
-        return $http.get(apiUrl, getHeaders());
+        return $http.get(apiUrl);
     };
 
-    // Add a student
     this.add = function (student) {
-        return $http.post(apiUrl, student, getHeaders());
+        return $http.post(apiUrl, student);
     };
 
-    // Update a student
     this.update = function (id, student) {
-        return $http.put(
-            apiUrl + "/" + id,
-            student,
-            getHeaders()
-        );
+        return $http.put(apiUrl + "/" + id, student);
     };
 
-    // Delete a student
     this.delete = function (id) {
-        return $http.delete(
-            apiUrl + "/" + id,
-            getHeaders()
-        );
+        return $http.delete(apiUrl + "/" + id);
     };
 
 });
